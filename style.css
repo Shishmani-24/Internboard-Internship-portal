@@ -1,0 +1,731 @@
+
+/* =================================
+   1. GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+header {
+    background: #244b35;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a8dfb8;
+}
+
+/* =================================
+   3. HERO SECTION
+================================= */
+
+body > section:first-of-type {
+    background: linear-gradient(135deg, #244b35, #47875e);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+body > section:first-of-type h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+body > section:first-of-type p {
+    font-size: 18px;
+    color: #e5eee7;
+}
+
+/* =================================
+   4. SEARCH SECTION
+================================= */
+
+.search-section {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.search-section h2 {
+    color: #244b35;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.search-box input,
+.search-box select {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+    border-color: #397b52;
+    box-shadow: 0 0 5px #b4d6bf;
+}
+
+button {
+    background: #244b35;
+    color: white;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #397b52;
+}
+
+/* =================================
+   5. INTERNSHIP SECTION
+================================= */
+
+.internship-section {
+    padding: 30px 8% 65px;
+}
+
+.internship-section h2 {
+    text-align: center;
+    color: #244b35;
+    font-size: 29px;
+    margin-bottom: 30px;
+}
+
+.internship-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.internship-card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border-left: 5px solid #397b52;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.internship-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.internship-card h3 {
+    color: #244b35;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.internship-card p {
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.internship-card button {
+    margin-top: 15px;
+}
+
+/* No Results */
+
+#noResults {
+    display: none;
+    text-align: center;
+    color: #c0392b;
+    font-size: 18px;
+    margin: 25px 0;
+}
+
+/* =================================
+   6. INTERNSHIP MODAL
+================================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#closeModal {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    color: #555;
+    cursor: pointer;
+}
+
+#closeModal:hover {
+    color: red;
+}
+
+.modal-content h2 {
+    color: #244b35;
+    margin-bottom: 20px;
+    padding-right: 20px;
+}
+
+.modal-content p {
+    margin-bottom: 12px;
+    color: #555;
+}
+
+#applyBtn {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* =================================
+   7. APPLICATION FORM
+================================= */
+
+#applicationForm {
+    margin-top: 20px;
+    padding: 20px;
+    border-top: 2px solid #244b35;
+}
+
+#applicationForm h3 {
+    color: #244b35;
+    margin-bottom: 15px;
+}
+
+#internshipForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#internshipForm input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+#internshipForm input:focus {
+    border-color: #397b52;
+}
+
+#internshipForm label {
+    color: #244b35;
+    font-weight: bold;
+}
+
+#internshipForm button {
+    margin-top: 8px;
+    width: 100%;
+}
+
+/* =================================
+   8. ADMIN DASHBOARD
+================================= */
+
+.admin-section {
+    background: #e9f0eb;
+    padding: 55px 8%;
+    text-align: center;
+}
+
+.admin-section h2 {
+    color: #244b35;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.application-counter {
+    background: white;
+    max-width: 300px;
+    margin: 0 auto 25px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.application-counter h3 {
+    color: #555;
+    font-size: 17px;
+}
+
+.application-counter p {
+    color: #244b35;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+#viewApplicationsBtn {
+    margin-bottom: 25px;
+}
+
+/* =================================
+   9. APPLICATION CARDS
+================================= */
+
+#applicationsList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+.application-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 5px solid #397b52;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow-wrap: anywhere;
+}
+
+.application-card h3 {
+    color: #244b35;
+    margin-bottom: 12px;
+}
+
+.application-card p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.application-card button {
+    background: #c0392b;
+}
+
+.application-card button:hover {
+    background: #922b21;
+}
+
+/* =================================
+   10. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    .internship-container,
+    #applicationsList {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box input,
+    .search-box select {
+        flex: 1 1 100%;
+    }
+
+    body > section:first-of-type h1 {
+        font-size: 30px;
+    }
+}
+
+/* Mobile Screen */
+
+@media (max-width: 480px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    header h2 {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    body > section:first-of-type {
+        padding: 55px 15px;
+    }
+
+    body > section:first-of-type h1 {
+        font-size: 26px;
+    }
+
+    body > section:first-of-type p {
+        font-size: 15px;
+    }
+
+    .search-section,
+    .internship-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input,
+    .search-box select,
+    .search-box button {
+        width: 100%;
+    }
+
+    .internship-card {
+        padding: 20px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
+    .admin-section {
+        padding: 40px 5%;
+    }
+}
+/* ABOUT SECTION */
+
+.about-section {
+    background-color: #e4eee6;
+    padding: 45px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.about-section h2 {
+    color: #244b35;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    max-width: 750px;
+    margin: 12px auto;
+    line-height: 1.7;
+    color: #444;
+}
+/* =================================
+   15. FOOTER SECTION
+================================= */
+
+.footer {
+    background-color: #244b35;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 50px;
+}
+
+.footer h2 {
+    margin-bottom: 12px;
+    font-size: 25px;
+}
+
+.footer p {
+    margin: 12px 0;
+    color: #e4eee6;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+.footer-links a:hover {
+    color: #c8e6c9;
+    text-decoration: underline;
+}
+
+.footer .copyright {
+    border-top: 1px solid #668574;
+    padding-top: 18px;
+    font-size: 13px;
+}
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+.internship-card p {
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.internship-card p strong {
+    color: #244b35;
+}
+
+#modalSkills,
+#modalEligibility {
+    background-color: #e4eee6;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 12px 0;
+    color: #244b35;
+}
+/* Admin Dashboard Improvement */
+
+.admin-section {
+    background-color: #f4f7f4;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.admin-section h2 {
+    color: #244b35;
+    margin-bottom: 25px;
+}
+
+.application-counter {
+    background: white;
+    max-width: 300px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.application-counter p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #244b35;
+}
+
+#viewApplicationsBtn {
+    background: #244b35;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#viewApplicationsBtn:hover {
+    background: #356b4b;
+}
+
+.application-card {
+    background: white;
+    max-width: 650px;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+/* Delete Application Button */
+
+.application-card button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.application-card button:hover {
+    background-color: #b02a37;
+    transform: scale(1.03);
+}
+/* Clear Search Button */
+
+#clearBtn {
+    background-color: #dc3545;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+#clearBtn:hover {
+    background-color: #b02a37;
+    transform: translateY(-2px);
+}
+/* Internship Count Design */
+
+#internshipCount {
+    color: #244b35;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0;
+    text-align: center;
+    background-color: #e4eee6;
+    padding: 12px;
+    border-radius: 8px;
+}
+/* Back To Top Button */
+
+#backToTop {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    background-color: #244b35;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 20px auto;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    background-color: #356b4b;
+    transform: translateY(-3px);
+}
+/* Internship Card Hover Animation */
+
+.internship-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.internship-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+/* Sort Internship Design */
+
+.sort-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.sort-container label {
+    color: #244b35;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+#sortInternships {
+    padding: 10px 15px;
+    border: 1px solid #244b35;
+    border-radius: 6px;
+    background-color: white;
+    color: #244b35;
+    cursor: pointer;
+    outline: none;
+}
+
+#sortInternships:focus {
+    border-color: #356b4b;
+}
+/* Save Internship Button */
+
+.saveBtn {
+    background-color: #ffffff;
+    color: #244b35;
+    border: 2px solid #244b35;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.saveBtn:hover {
+    background-color: #244b35;
+    color: white;
+}
+/* Success Notification */
+
+#successMessage {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #244b35;
+    color: white;
+    padding: 18px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 9999;
+    max-width: 350px;
+}
